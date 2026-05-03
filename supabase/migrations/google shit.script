@@ -1,0 +1,28 @@
+function doPost(e) {
+  try {
+    // On cible la première feuille du document
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheets()[0]; 
+    
+    var data = JSON.parse(e.postData.contents);
+    var timestamp = new Date();
+    
+    sheet.appendRow([
+      timestamp,
+      data.name,
+      data.email,
+      data.phone,
+      data.date,
+      data.time,
+      data.guests,
+      data.message
+    ]);
+    
+    return ContentService.createTextOutput(JSON.stringify({"status": "success"}))
+      .setMimeType(ContentService.MimeType.JSON);
+      
+  } catch (error) {
+    return ContentService.createTextOutput(JSON.stringify({"status": "error", "message": error.toString()}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}

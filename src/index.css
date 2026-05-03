@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 216 50% 5%;
+    --foreground: 36 33% 95%;
+
+    --card: 216 45% 8%;
+    --card-foreground: 36 33% 95%;
+
+    --popover: 216 45% 8%;
+    --popover-foreground: 36 33% 95%;
+
+    --primary: 37 40% 60%;
+    --primary-foreground: 216 50% 5%;
+
+    --secondary: 216 30% 15%;
+    --secondary-foreground: 36 33% 95%;
+
+    --muted: 216 25% 12%;
+    --muted-foreground: 216 15% 55%;
+
+    --accent: 37 40% 60%;
+    --accent-foreground: 216 50% 5%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 216 25% 18%;
+    --input: 216 25% 18%;
+    --ring: 37 40% 60%;
+
+    --radius: 0.25rem;
+
+    --sidebar-background: 216 45% 8%;
+    --sidebar-foreground: 36 33% 95%;
+    --sidebar-primary: 37 40% 60%;
+    --sidebar-primary-foreground: 216 50% 5%;
+    --sidebar-accent: 216 30% 15%;
+    --sidebar-accent-foreground: 36 33% 95%;
+    --sidebar-border: 216 25% 18%;
+    --sidebar-ring: 37 40% 60%;
+
+    --gold: 37 40% 60%;
+    --gold-light: 37 50% 75%;
+    --cream: 36 33% 95%;
+    --navy: 216 50% 5%;
+    --navy-light: 216 30% 15%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+
+  .bg-gold {
+    background-color: hsl(var(--gold));
+  }
+
+  .border-gold {
+    border-color: hsl(var(--gold));
+  }
+
+  .text-cream {
+    color: hsl(var(--cream));
+  }
+
+  .bg-navy {
+    background-color: hsl(var(--navy));
+  }
+
+  .bg-navy-light {
+    background-color: hsl(var(--navy-light));
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--navy));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--gold) / 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--gold) / 0.5);
+}
